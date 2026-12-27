@@ -1,0 +1,58 @@
+[tasks.install]
+description = "Install Python and Tailwind (npm) dependencies"
+run = [
+    "uv sync",
+    "uv run python manage.py tailwind install",
+]
+
+[tasks.setup]
+description = "First-time setup: install dependencies and apply migrations"
+depends = ["install"]
+run = "uv run python manage.py migrate"
+
+[tasks.dev]
+description = "Run the Django server and Tailwind watcher together"
+run = "uv run python manage.py tailwind dev"
+
+[tasks.server]
+description = "Run only the Django dev server (mise run server 8001 for another port)"
+run = "uv run python manage.py runserver"
+
+[tasks.css]
+description = "Run only the Tailwind watcher"
+run = "uv run python manage.py tailwind start"
+
+[tasks.build]
+description = "Build minified production CSS"
+run = "uv run python manage.py tailwind build"
+
+[tasks.migrations]
+description = "Create new migrations from model changes"
+run = "uv run python manage.py makemigrations"
+
+[tasks.migrate]
+description = "Apply database migrations"
+run = "uv run python manage.py migrate"
+
+[tasks.superuser]
+description = "Create an admin user"
+run = "uv run python manage.py createsuperuser"
+
+[tasks.shell]
+description = "Open the Django shell"
+run = "uv run python manage.py shell"
+
+[tasks.test]
+description = "Run the tests"
+run = "uv run python manage.py test"
+
+[tasks.check]
+description = "Run Django checks and look for missing migrations"
+run = [
+    "uv run python manage.py check",
+    "uv run python manage.py makemigrations --check --dry-run",
+]
+
+[tasks.manage]
+description = "Run any manage.py command, e.g. mise run manage showmigrations"
+run = "uv run python manage.py"
