@@ -20,6 +20,9 @@ from django.conf import settings
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', include('portfolio.urls')),
+    path('dashboard/', include('dashboard.urls')),
+    path('expenses/', include('expense_tracker.urls')),
 ]
 
 if settings.DEBUG:

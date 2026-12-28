@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [trunk]
+
+env:
+  SECRET_KEY: ci-only-not-a-secret
+
+jobs:
+  test:
+    runs-on: Ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Run tests
+        run: uv run python manage.py test
+
+  js-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: theme/static_src/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: theme/static_src
+
+      - name: Run JavaScript tests
+        run: npm test
+        working-directory: theme/static_src
+
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Django system checks
+        run: uv run python manage.py check
+
+      - name: Django deploy security report
+        # Lists security warnings without failing on them; errors still fail.
+        run: uv run python manage.py check --deploy --tag security
+
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build image
+        run: docker build -t appa-ci-build .
