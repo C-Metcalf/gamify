@@ -1,0 +1,17 @@
+.git
+.github
+.claude
+.idea
+.vscode
+.venv
+venv
+**/__pycache__
+**/node_modules
+theme/static/css/dist
+staticfiles
+media
+*.sqlite3
+*.log
+.env
+.env.*
+Procfile.tailwind

@@ -1,0 +1,15 @@
+services:
+  web:
+    build: .
+    ports:
+      # Only reachable from this machine: the app has no login yet.
+      - "127.0.0.1:${PORT:-8000}:8000"
+    environment:
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env, see .env.example}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
+    volumes:
+      - data:/app/data
+    restart: unless-stopped
+
+volumes:
+  data:
