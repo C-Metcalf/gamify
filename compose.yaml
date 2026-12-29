@@ -7,6 +7,7 @@ services:
     environment:
       SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env, see .env.example}
       ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
+      TIME_ZONE: ${TIME_ZONE:-UTC}
     volumes:
       - data:/app/data
     restart: unless-stopped

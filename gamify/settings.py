@@ -133,7 +133,11 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+# Missions end at local midnight. Set TIME_ZONE to override; otherwise this
+# machine's zone is used (UTC if it can't be worked out).
+TIME_ZONE = os.environ.get('TIME_ZONE') or (
+    os.path.realpath('/etc/localtime').partition('zoneinfo/')[2] or 'UTC'
+)
 
 USE_I18N = True
 
