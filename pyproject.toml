@@ -6,4 +6,6 @@ dependencies = [
     "django>=6.1.4",
     "django-htmx>=1.29.0",
     "django-tailwind[cookiecutter,honcho,reload]>=4.6.0",
+    "gunicorn>=27.0.1",
+    "whitenoise>=6.12.0",
 ]

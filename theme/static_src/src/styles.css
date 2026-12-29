@@ -8,3 +8,49 @@
   * the scope of this path.
   */
 @source "../../../**/*.{html,py,js}";
+
+/* dark: follows the .dark class set by the toggle, not only the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --page: #f8f7f4;
+  --sidebar: #ece8e1;
+  --ink: #1f2328;
+  --accent: #8b1e2d;
+}
+
+.dark {
+  color-scheme: dark;
+  --page: #4a0e17;
+  --sidebar: #360a11;
+  --ink: #f5ebec;
+  --accent: #e8a0a8;
+}
+
+/* Exposes the variables above as bg-page, bg-sidebar, text-ink, text-accent. */
+@theme inline {
+  --color-page: var(--page);
+  --color-sidebar: var(--sidebar);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+}
+
+@layer components {
+  .nav-group summary {
+    @apply cursor-pointer rounded p-2 font-semibold hover:bg-accent/10;
+  }
+
+  .nav-link,
+  .nav-placeholder {
+    @apply block rounded py-1.5 pr-2 pl-6;
+  }
+
+  .nav-link {
+    @apply hover:bg-accent/10 aria-[current=page]:font-semibold aria-[current=page]:text-accent;
+  }
+
+  .nav-placeholder {
+    @apply opacity-60;
+  }
+}
